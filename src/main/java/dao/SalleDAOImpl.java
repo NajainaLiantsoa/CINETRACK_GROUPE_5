@@ -2,6 +2,7 @@ package dao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -50,6 +51,28 @@ public class SalleDAOImpl implements SalleDAO {
     @Override
     public List<Salle> getAllSalles() {
         // Requête SELECT
-        return new ArrayList<>();
+
+        List<Salle> liste_salle = new ArrayList<>();
+
+        String Requete_seletionner_salle = "SELECT nom_salle,capacite_salle,statut_salle FROM Salle ORDER BY id_salle ASC";
+
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(Requete_seletionner_salle);
+             ResultSet Salle_base = ps.executeQuery()) {
+
+            while (Salle_base.next()){
+                String nom_salle = Salle_base.getString("nom_salle");
+                int capacite = Salle_base.getInt("capacite_salle");
+                boolean status = Salle_base.getBoolean("statut_salle");
+
+                Salle salle_ajouter = new Salle(0,nom_salle,capacite,status);
+                liste_salle.add(salle_ajouter);
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return liste_salle;
     }
 }

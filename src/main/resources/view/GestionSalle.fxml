@@ -7,11 +7,11 @@
             prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="controller.SalleControleur" >
    <center>
-      <TableView prefHeight="364.0" prefWidth="335.0" BorderPane.alignment="CENTER">
+      <TableView prefHeight="364.0" prefWidth="335.0" BorderPane.alignment="CENTER" fx:id="tableau_salle">
         <columns>
-          <TableColumn prefWidth="176.80002135038376" text="Type de salle" />
-          <TableColumn prefWidth="182.39999389648438" text="Capacite" />
-            <TableColumn prefWidth="292.79998779296875" text="Statut" />
+          <TableColumn fx:id="colType" prefWidth="176.80002135038376" text="Type de salle" />
+          <TableColumn fx:id="colCapacite" prefWidth="182.39999389648438" text="Capacite" />
+           <TableColumn fx:id="colStatut" prefWidth="292.79998779296875" text="Statut" />
         </columns>
       </TableView>
    </center>

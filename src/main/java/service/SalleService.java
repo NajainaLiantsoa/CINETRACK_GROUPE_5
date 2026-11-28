@@ -4,6 +4,8 @@ import dao.SalleDAO;
 import dao.SalleDAOImpl;
 import model.Salle;
 
+import java.util.List;
+
 public class SalleService {
     private final SalleDAO salleDAO;
     
@@ -30,6 +32,10 @@ public class SalleService {
                     ? SalleResultat.INSERTION_REUSSIE
                     : SalleResultat.ERREUR_INSERTION;
         }
+    }
+
+    public List<Salle> listerTouteSalle(){
+        return salleDAO.getAllSalles();
     }
 }
 

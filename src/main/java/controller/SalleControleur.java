@@ -1,11 +1,19 @@
 package controller;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 import service.SalleResultat;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 import model.Salle;
 import service.SalleService;
+
+import java.sql.SQLException;
+import java.util.List;
 import java.util.Objects;
 import static java.lang.Boolean.TRUE;
 
@@ -15,11 +23,36 @@ public class SalleControleur {
     private TextField nomSalle;
     @FXML
     private TextField CapaciteSalle;
+    @FXML
+    private TableView<Salle> tableau_salle;
+    @FXML
+    private TableColumn<Salle, String> colType;
+
+    @FXML
+    private TableColumn<Salle, Integer> colCapacite;
+
+    @FXML
+    private TableColumn<Salle, String> colStatut;
+
     private final SalleService salleService = new SalleService();
 
     @FXML
     public void initialize() {
         System.out.println("SalleControleur initialise !");
+
+        colType.setCellValueFactory(
+                new PropertyValueFactory<>("nomSalle")
+        );
+
+        colCapacite.setCellValueFactory(
+                new PropertyValueFactory<>("capaciteSalle")
+        );
+
+        colStatut.setCellValueFactory(
+                new PropertyValueFactory<>("statutSalle")
+        );
+
+        AfficherSalle();
     }
 
     private void afficherMessage(Alert.AlertType type, String titre, String message) {
@@ -79,6 +112,17 @@ public class SalleControleur {
                 nomSalle.clear();
 
             }
+        }
+    }
+
+    private void AfficherSalle() {
+        List<Salle> les_salles = salleService.listerTouteSalle();
+        if (les_salles.isEmpty()){
+            afficherMessage(Alert.AlertType.INFORMATION,
+                    "Message Information", "Il y a aucune salle enregistrer dans la base de données");
+        } else {
+            ObservableList<Salle> observableListSalle = FXCollections.observableArrayList(les_salles);
+            tableau_salle.setItems(observableListSalle);
         }
     }
 
