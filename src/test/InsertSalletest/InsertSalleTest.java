@@ -1,8 +1,5 @@
 package InsertSalletest;
 
-import dao.SalleDAOImpl;
-import model.Salle;
-import dao.SalleDAO;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;

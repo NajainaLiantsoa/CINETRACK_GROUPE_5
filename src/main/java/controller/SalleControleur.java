@@ -2,19 +2,17 @@ package controller;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import service.SalleResultat;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.TextField;
 import model.Salle;
 import service.SalleService;
 
-import java.sql.SQLException;
+import java.io.IOException;
 import java.util.List;
-import java.util.Objects;
 import static java.lang.Boolean.TRUE;
 
 
@@ -27,12 +25,12 @@ public class SalleControleur {
     private TableView<Salle> tableau_salle;
     @FXML
     private TableColumn<Salle, String> colType;
-
     @FXML
     private TableColumn<Salle, Integer> colCapacite;
-
     @FXML
     private TableColumn<Salle, String> colStatut;
+    @FXML
+    private  TableColumn<Salle, Void> colAction;
 
     private final SalleService salleService = new SalleService();
 
@@ -51,6 +49,28 @@ public class SalleControleur {
         colStatut.setCellValueFactory(
                 new PropertyValueFactory<>("statutSalle")
         );
+        colAction.setCellFactory(param -> new TableCell<Salle, Void>() {
+
+            private final Button btn = new Button("Modifier");
+
+            {
+                btn.setOnAction(event -> {
+
+                    Salle salle = getTableView()
+                            .getItems()
+                            .get(getIndex());
+
+                    afficherDialogSalleModification(salle);
+                });
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+
+                setGraphic(empty ? null : btn);
+            }
+        });
 
         AfficherSalle();
     }
@@ -123,6 +143,41 @@ public class SalleControleur {
         } else {
             ObservableList<Salle> observableListSalle = FXCollections.observableArrayList(les_salles);
             tableau_salle.setItems(observableListSalle);
+        }
+    }
+
+    @FXML
+    private void afficherDialogSalleModification(Salle salle) {
+
+        try {
+            // Charger le fichier FXML
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/view/Salle/ModificationSalle.fxml")
+            );
+
+            Parent contenu = loader.load();
+
+            // Récupérer le contrôleur du formulaire
+            ModificationSalleControleur controller = loader.getController();
+
+            // Transmettre l'objet Salle
+            controller.get_salle_table(salle);
+
+            // Creation le Dialog
+            Dialog<ButtonType> dialog = new Dialog<>();
+
+            dialog.setTitle("Modification d'une salle");
+            dialog.setHeaderText("Modifier les informations");
+
+            // Ajouter le contenu FXML
+            dialog.getDialogPane().setContent(contenu);
+
+            // Afficher
+            dialog.showAndWait();
+            AfficherSalle();
+
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 

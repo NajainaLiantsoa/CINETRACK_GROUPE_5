@@ -8,7 +8,7 @@ public interface SalleDAO {
 
     boolean ajouterSalle(Salle salle);
 
-    void updateSalle(Salle salle);
+    boolean updateSalle(Salle salle);
 
     void supprimerSalle(int idSalle);
 

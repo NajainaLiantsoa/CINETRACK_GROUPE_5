@@ -9,9 +9,10 @@
    <center>
       <TableView prefHeight="364.0" prefWidth="335.0" BorderPane.alignment="CENTER" fx:id="tableau_salle">
         <columns>
-          <TableColumn fx:id="colType" prefWidth="176.80002135038376" text="Type de salle" />
-          <TableColumn fx:id="colCapacite" prefWidth="182.39999389648438" text="Capacite" />
-           <TableColumn fx:id="colStatut" prefWidth="292.79998779296875" text="Statut" />
+          <TableColumn fx:id="colType" prefWidth="175" text="Type de salle" />
+          <TableColumn fx:id="colCapacite" prefWidth="150" text="Capacite" />
+           <TableColumn fx:id="colStatut" prefWidth="150" text="Statut" />
+           <TableColumn fx:id="colAction"  text="Action"  prefWidth="125"/>
         </columns>
       </TableView>
    </center>

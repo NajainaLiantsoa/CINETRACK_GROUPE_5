@@ -37,6 +37,27 @@ public class SalleService {
     public List<Salle> listerTouteSalle(){
         return salleDAO.getAllSalles();
     }
+
+    public SalleResultat UpdateSalle(Salle salle_update) {
+
+        if (salle_update == null) {
+            return SalleResultat.SALLE_NULL;
+        }
+        else if (salle_update.getNomSalle() == null) {
+            return SalleResultat.NOM_VIDE;
+        }
+        else if (salle_update.getCapaciteSalle() <= 0){
+            return SalleResultat.CAPACITE_INVALIDE;
+        } else {
+            boolean resultat = salleDAO.updateSalle(salle_update);
+
+            return resultat
+                    ? SalleResultat.INSERTION_REUSSIE
+                    : SalleResultat.ERREUR_INSERTION;
+        }
+
+    }
+
 }
 
     
