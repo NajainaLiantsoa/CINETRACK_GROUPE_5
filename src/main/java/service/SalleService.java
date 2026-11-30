@@ -58,6 +58,18 @@ public class SalleService {
 
     }
 
+    public SalleResultat update_disponibilite(Salle salle_changer_status){
+
+        if(salle_changer_status.getStatutSalle() == true){
+            salle_changer_status.setStatutSalle(false);
+        } else {
+            salle_changer_status.setStatutSalle(true);
+        }
+
+        boolean resultat = salleDAO.updateStatusSalle(salle_changer_status);
+        return resultat ? SalleResultat.INSERTION_REUSSIE : SalleResultat.ERREUR_INSERTION;
+    }
+
 }
 
     

@@ -68,6 +68,26 @@ public class SalleDAOImpl implements SalleDAO {
     }
 
     @Override
+    public boolean updateStatusSalle(Salle salle) {
+        String Requete_Modif_Salle = "UPDATE Salle SET statut_salle = ? WHERE id_salle = ?  ";
+        boolean etat = false;
+
+        try(Connection connexion = DatabaseConnection.getConnection();
+            PreparedStatement prepare = connexion.prepareStatement(Requete_Modif_Salle)) {
+
+            prepare.setBoolean(1,salle.getStatutSalle());
+            prepare.setInt(2,salle.getIdSalle());
+
+            prepare.executeUpdate();
+            etat = true;
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return etat;
+    }
+
+    @Override
     public List<Salle> getAllSalles() {
         // Requête SELECT
 

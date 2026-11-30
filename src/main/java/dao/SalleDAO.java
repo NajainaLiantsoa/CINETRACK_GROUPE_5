@@ -10,6 +10,8 @@ public interface SalleDAO {
 
     boolean updateSalle(Salle salle);
 
+    boolean updateStatusSalle(Salle salle);
+
     void supprimerSalle(int idSalle);
 
     Salle rechercherSalle(int idSalle);

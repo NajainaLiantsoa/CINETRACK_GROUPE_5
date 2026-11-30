@@ -6,6 +6,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.HBox;
 import service.SalleResultat;
 import javafx.fxml.FXML;
 import model.Salle;
@@ -51,10 +52,13 @@ public class SalleControleur {
         );
         colAction.setCellFactory(param -> new TableCell<Salle, Void>() {
 
-            private final Button btn = new Button("Modifier");
+            private final Button btn_modifier = new Button("Modifier");
+            private final Button btn_status = new Button("Changer Status");
+
+            private final HBox container = new HBox(10, btn_modifier, btn_status);
 
             {
-                btn.setOnAction(event -> {
+                btn_modifier.setOnAction(event -> {
 
                     Salle salle = getTableView()
                             .getItems()
@@ -62,13 +66,22 @@ public class SalleControleur {
 
                     afficherDialogSalleModification(salle);
                 });
+
+                btn_status.setOnAction(event -> {
+                    Salle salle = getTableView()
+                            .getItems()
+                            .get(getIndex());
+                    Salle salle_changer_status = getTableView().getItems().get(getIndex());
+                    changer_disponibility(salle);
+                    AfficherSalle();
+                });
             }
 
             @Override
             protected void updateItem(Void item, boolean empty) {
                 super.updateItem(item, empty);
 
-                setGraphic(empty ? null : btn);
+                setGraphic(empty ? null : container);
             }
         });
 
@@ -144,6 +157,10 @@ public class SalleControleur {
             ObservableList<Salle> observableListSalle = FXCollections.observableArrayList(les_salles);
             tableau_salle.setItems(observableListSalle);
         }
+    }
+
+    private void changer_disponibility(Salle salle_dispo) {
+        salleService.update_disponibilite(salle_dispo);
     }
 
     @FXML
