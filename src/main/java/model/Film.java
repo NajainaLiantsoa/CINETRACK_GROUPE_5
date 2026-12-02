@@ -12,6 +12,9 @@ public class Film {
     private int ageMinimum;
     private String langue;
 
+    public Film() {
+}
+
 
     public Film(int idFilm, String titreFilm, String genreFilm, int dureeFilm, String synopsisFilm, LocalDate dateSortie, int ageMinimum, String langue) {
         this.idFilm = idFilm;

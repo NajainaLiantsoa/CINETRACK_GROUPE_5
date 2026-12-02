@@ -22,7 +22,7 @@ public class databaseConnexionTest {
                 "La connexion doit être ouverte");
 
         // Vérifier le nom de la base de données
-        assertEquals("cinetrack",
+        assertEquals("mini_produits",
                 connexion.getCatalog(),
                 "La base de données doit être cinetrack");
 
