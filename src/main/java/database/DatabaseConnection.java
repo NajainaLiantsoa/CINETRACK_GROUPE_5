@@ -5,9 +5,9 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DatabaseConnection {
-    private static final String URL = "jdbc:postgresql://localhost:5432/mini_produits";
+    private static final String URL = "jdbc:postgresql://localhost:5432/cinetrack2";
     private static final String USER = "postgres";
-    private static final String PASSWORD = "Liantsoa16"; 
+    private static final String PASSWORD = " ";
 
     private DatabaseConnection() {
     }

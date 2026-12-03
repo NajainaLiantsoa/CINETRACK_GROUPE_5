@@ -2,8 +2,8 @@ package service;
 
 import java.util.List;
 
-import dao.FilmDAO;
-import dao.FilmDAOImpl;
+import dao.Film.FilmDAO;
+import dao.Film.FilmDAOImpl;
 import model.Film;
 
 public class FilmService {
@@ -15,7 +15,7 @@ public class FilmService {
     }
 
     public void ajouterFilm(Film film) {
-        filmDAO.insererFilm(film);
+        boolean is_ajout = filmDAO.insererFilm(film);
     }
 
     public List<Film> getAllFilms() {

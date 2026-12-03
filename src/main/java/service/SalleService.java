@@ -1,7 +1,7 @@
 package service;
 
-import dao.SalleDAO;
-import dao.SalleDAOImpl;
+import dao.Salle.SalleDAO;
+import dao.Salle.SalleDAOImpl;
 import model.Salle;
 
 import java.util.List;

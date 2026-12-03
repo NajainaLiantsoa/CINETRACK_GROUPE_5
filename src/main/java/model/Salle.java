@@ -47,5 +47,6 @@ public class Salle {
         this.statutSalle = statutSalle;
     }
 
-
+    @Override
+    public String toString(){return this.nomSalle;}
 }

@@ -10,7 +10,7 @@
       prefHeight="200"
       xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
-      fx:controller="controller.ModificationSalleControleur">
+      fx:controller="controller.Salle.ModificationSalleControleur">
 
     <Label fx:id="lblIdSalle" text="Modifier une salle"/>
 

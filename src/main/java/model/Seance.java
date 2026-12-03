@@ -1,22 +1,19 @@
 package model;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
+import java.time.LocalDateTime;
 
 public class Seance {
       private int idSeance;
     private int idFilm;
     private int idSalle;
-    private LocalDate dateSeance;
-    private LocalTime heureDebut;
+    private LocalDateTime datTimeSeance;
 
 
-    public Seance(int idSeance, int idFilm, int idSalle, LocalDate dateSeance, LocalTime heureDebut) {
+    public Seance(int idSeance, int idFilm, int idSalle, LocalDateTime dateSeance) {
         this.idSeance = idSeance;
         this.idFilm = idFilm;
         this.idSalle = idSalle;
-        this.dateSeance = dateSeance;
-        this.heureDebut = heureDebut;
+        this.datTimeSeance = dateSeance;
     }
 
 
@@ -44,21 +41,11 @@ public class Seance {
         this.idSalle = idSalle;
     }
 
-    public LocalDate getDateSeance() {
-        return this.dateSeance;
+    public LocalDateTime getDateSeance() {
+        return this.datTimeSeance;
     }
 
-    public void setDateSeance(LocalDate dateSeance) {
-        this.dateSeance = dateSeance;
-    }
-
-    public LocalTime getHeureDebut() {
-        return this.heureDebut;
-    }
-
-    public void setHeureDebut(LocalTime heureDebut) {
-        this.heureDebut = heureDebut;
-    }
+    public void setDateSeance(LocalDateTime dateSeance) { this.datTimeSeance = dateSeance;}
 
 
 }

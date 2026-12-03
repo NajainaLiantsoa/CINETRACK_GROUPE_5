@@ -1,6 +1,7 @@
 package model;
 
 import java.time.LocalDate;
+import java.sql.Date;
 
 public class Film {
     private int idFilm;
@@ -8,15 +9,12 @@ public class Film {
     private String genreFilm;
     private int dureeFilm;
     private String synopsisFilm;
-    private LocalDate dateSortie;
+    private Date dateSortie;
     private int ageMinimum;
     private String langue;
 
-    public Film() {
-}
 
-
-    public Film(int idFilm, String titreFilm, String genreFilm, int dureeFilm, String synopsisFilm, LocalDate dateSortie, int ageMinimum, String langue) {
+    public Film(int idFilm, String titreFilm, String genreFilm, int dureeFilm, String synopsisFilm, Date dateSortie, int ageMinimum, String langue) {
         this.idFilm = idFilm;
         this.titreFilm = titreFilm;
         this.genreFilm = genreFilm;
@@ -68,11 +66,11 @@ public class Film {
         this.synopsisFilm = synopsisFilm;
     }
 
-    public LocalDate getDateSortie() {
+    public Date getDateSortie() {
         return this.dateSortie;
     }
 
-    public void setDateSortie(LocalDate dateSortie) {
+    public void setDateSortie(Date dateSortie) {
         this.dateSortie = dateSortie;
     }
 
@@ -92,6 +90,9 @@ public class Film {
         this.langue = langue;
     }
 
-    
+    @Override
+    public String toString(){
+        return this.titreFilm;
+    }
 
 }

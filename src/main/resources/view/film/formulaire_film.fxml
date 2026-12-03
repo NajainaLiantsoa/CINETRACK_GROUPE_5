@@ -17,7 +17,10 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Text?>
 
-<BorderPane prefHeight="700.0" prefWidth="950.0" styleClass="root-layout" stylesheets="@../../assets/films.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.FilmControleur">
+<BorderPane prefHeight="700.0" prefWidth="950.0" styleClass="root-layout" stylesheets="@../../assets/films.css"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.Film.FilmController">
   <left>
     <fx:include fx:id="sidebar" source="../layout/sidebar.fxml"/>
   </left>
@@ -37,7 +40,7 @@
                   </children>
                 </VBox>
                 <Pane HBox.hgrow="ALWAYS"/>
-                <Button mnemonicParsing="false" onAction="#onAnnuler" styleClass="btn-secondary" text="Retour à la liste"/>
+                <Button mnemonicParsing="false" styleClass="btn-secondary" text="Retour à la liste"/>
               </children>
             </HBox>
             <!-- Formulaire structuré en carte blanche -->
@@ -111,8 +114,8 @@
                 <!-- Boutons d'enregistrement -->
                 <HBox alignment="CENTER_RIGHT" spacing="10.0">
                   <children>
-                    <Button mnemonicParsing="false" onAction="#onAnnuler" styleClass="btn-secondary" text="Annuler"/>
-                    <Button fx:id="btnEnregistrer" mnemonicParsing="false" onAction="#onEnregistrer" styleClass="btn-primary" text="Enregistrer le film"/>
+                    <Button mnemonicParsing="false" styleClass="btn-secondary" text="Annuler"/>
+                    <Button fx:id="btnEnregistrer" mnemonicParsing="false" onAction="#ajouterFilm" styleClass="btn-primary" text="Enregistrer le film"/>
                   </children>
                   <VBox.margin>
                     <Insets top="8.0"/>

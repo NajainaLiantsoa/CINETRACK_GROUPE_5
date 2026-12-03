@@ -1,0 +1,125 @@
+
+/* STYLE GENERAL */
+.root {
+    -fx-background-color: #F4F6F9;
+    -fx-font-family: "Arial";
+}
+
+/* HEADER */
+.header {
+    -fx-padding: 25px;
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #E0E0E0 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+/* TITRE */
+.main-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #263238;
+}
+
+/* CHAMP DE RECHERCHE */
+.search-field {
+    -fx-pref-height: 38px;
+    -fx-background-color: #F5F6FA;
+    -fx-border-color: #D5DCE5;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px;
+}
+
+/* BOUTON RECHERCHER */
+.search-button {
+    -fx-background-color: #1976D2;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+    -fx-padding: 10px 18px;
+}
+
+.search-button:hover {
+    -fx-background-color: #125CA8;
+}
+
+/* BOUTON ACTUALISER */
+.refresh-button {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+    -fx-padding: 10px 18px;
+}
+
+.refresh-button:hover {
+    -fx-background-color: #388E3C;
+}
+
+/* CONTENU */
+.content {
+    -fx-padding: 25px;
+}
+
+/* TABLEAU */
+.film-table {
+    -fx-background-color: white;
+    -fx-border-color: #E0E0E0;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+/* EN-TETE DU TABLEAU */
+.film-table .column-header-background {
+    -fx-background-color: #263B5A;
+}
+
+.film-table .column-header {
+    -fx-background-color: #263B5A;
+    -fx-size: 42px;
+}
+
+.film-table .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+/* CELLULES */
+.film-table .table-cell {
+    -fx-padding: 12px 8px;
+    -fx-border-color: transparent transparent #EEEEEE transparent;
+    -fx-font-size: 12px;
+    -fx-text-fill: #37474F;
+}
+
+/* LIGNES ALTERNÉES */
+.film-table .table-row-cell:odd {
+    -fx-background-color: #F8FAFC;
+}
+
+.film-table .table-row-cell:even {
+    -fx-background-color: white;
+}
+
+/* SURVOL */
+.film-table .table-row-cell:hover {
+    -fx-background-color: #E3F2FD;
+}
+
+/* SELECTION */
+.film-table .table-row-cell:selected {
+    -fx-background-color: #BBDEFB;
+}
+
+.film-table .table-row-cell:selected .text {
+    -fx-fill: #263238;
+}
+
+/* MESSAGE TABLEAU VIDE */
+.film-table .placeholder .label {
+    -fx-text-fill: #78909C;
+    -fx-font-size: 14px;
+}

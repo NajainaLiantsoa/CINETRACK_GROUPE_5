@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Text?>
 
-<StackPane prefHeight="400.0" prefWidth="400.0" styleClass="root-container" stylesheets="@../../assets/connexion.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.UserControleur">
+<StackPane prefHeight="400.0" prefWidth="400.0" styleClass="root-container" stylesheets="@../../assets/connexion.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.Utilisateur.UserControleur">
   <children>
     <VBox alignment="CENTER" maxWidth="420.0" spacing="24.0" styleClass="login-card">
       <children>
