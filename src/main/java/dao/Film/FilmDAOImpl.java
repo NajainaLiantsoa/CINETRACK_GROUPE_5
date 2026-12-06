@@ -40,7 +40,25 @@ public class FilmDAOImpl implements FilmDAO {
 
     @Override
     public void modifierFilm(Film film) {
-        // Code SQL UPDATE
+        String requete_update = "UPDATE film SET titre_film = ?, genre_film = ?, duree_film = ?, synopsis_film = ?, date_sortie = ?, age_minimum = ?, langue = ?, etat = ? WHERE id_film = ?";
+
+        try (Connection connexion = DatabaseConnection.getConnection();
+             PreparedStatement statement = connexion.prepareStatement(requete_update)) {
+
+            statement.setString(1, film.getTitreFilm());
+            statement.setString(2, film.getGenreFilm());
+            statement.setInt(3, film.getDureeFilm());
+            statement.setString(4, film.getSynopsisFilm());
+            statement.setDate(5, film.getDateSortie());
+            statement.setInt(6, film.getAgeMinimum());
+            statement.setString(7, film.getLangue());
+            statement.setBoolean(8, film.getEtat());
+            statement.setInt(9, film.getIdFilm());
+
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
@@ -74,8 +92,9 @@ public class FilmDAOImpl implements FilmDAO {
                 Date date_sortie = film_base.getDate("date_sortie");
                 int age_min = film_base.getInt("age_minimum");
                 String langue = film_base.getString("langue");
+                Boolean etat = film_base.getBoolean("etat");
 
-                Film a_recuperer = new Film(id,titre,genre,duree,synopsis,date_sortie,age_min,langue);
+                Film a_recuperer = new Film(id,titre,genre,duree,synopsis,date_sortie,age_min,langue,etat);
                 list_film.add(a_recuperer);
             }
 

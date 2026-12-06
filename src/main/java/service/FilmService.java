@@ -22,6 +22,8 @@ public class FilmService {
         return filmDAO.getAllFilms();
     }
 
+    public void modifierFilm(Film film){ filmDAO.modifierFilm(film);}
+
     public void supprimerFilm(int idFilm){
         filmDAO.supprimerFilm(idFilm);
     }

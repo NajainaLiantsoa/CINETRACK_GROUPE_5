@@ -77,6 +77,23 @@ public class FilmController {
     }
 
     @FXML
+    private void viderFormulaire() {
+        txtTitre.clear();
+        cbFormGenre.setValue(null); // Réinitialise la sélection de la ComboBox
+        cbFormGenre.getSelectionModel().clearSelection();
+        txtDuree.clear();
+        dpDateSortie.setValue(null); // Réinitialise le DatePicker
+        txtAgeMinimum.clear();
+        txtLangue.clear();
+        txtSynopsis.clear();
+
+        // Remettre le focus sur le premier champ si besoin
+        if (txtTitre != null) {
+            txtTitre.requestFocus();
+        }
+    }
+
+    @FXML
     public void ajouterFilm() {
 
         String titre = txtTitre.getText();
@@ -86,13 +103,18 @@ public class FilmController {
         Date dateSortie = Date.valueOf(dpDateSortie.getValue());
         int age;
         String langue = txtLangue.getText();
+        Boolean etat;
+
 
         try {
             duree = Integer.parseInt(txtDuree.getText());
             age =  Integer.parseInt(txtAgeMinimum.getText());
+            etat = true;
 
-            Film film_ajouter = new Film(1,titre,Genre,duree,synopsis,dateSortie,age,langue);
+
+            Film film_ajouter = new Film(1,titre,Genre,duree,synopsis,dateSortie,age,langue,etat);
             filmService.ajouterFilm(film_ajouter);
+            viderFormulaire();
 
         } catch (NumberFormatException e) {
 

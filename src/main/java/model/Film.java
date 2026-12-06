@@ -12,9 +12,10 @@ public class Film {
     private Date dateSortie;
     private int ageMinimum;
     private String langue;
+    private boolean etat;
 
 
-    public Film(int idFilm, String titreFilm, String genreFilm, int dureeFilm, String synopsisFilm, Date dateSortie, int ageMinimum, String langue) {
+    public Film(int idFilm, String titreFilm, String genreFilm, int dureeFilm, String synopsisFilm, Date dateSortie, int ageMinimum, String langue, Boolean etat) {
         this.idFilm = idFilm;
         this.titreFilm = titreFilm;
         this.genreFilm = genreFilm;
@@ -23,6 +24,7 @@ public class Film {
         this.dateSortie = dateSortie;
         this.ageMinimum = ageMinimum;
         this.langue = langue;
+        this.etat = etat;
     }
 
 
@@ -89,6 +91,16 @@ public class Film {
     public void setLangue(String langue) {
         this.langue = langue;
     }
+
+    public boolean getEtat() {
+        return this.etat;
+    }
+
+    public void setEtat(boolean etat) {
+        this.etat = etat;
+    }
+
+
 
     @Override
     public String toString(){

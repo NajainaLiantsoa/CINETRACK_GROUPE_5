@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.Film.ModifierFilmControleur"
+      spacing="15" prefWidth="400" prefHeight="550"
+      style="-fx-padding: 20; -fx-background-color: #f9f9f9;">
+
+    <!-- Titre dynamique avec l'ID du film -->
+    <Label fx:id="lblIdFilm"
+           text="Modifier le film"
+           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <VBox spacing="10">
+        <Label text="Titre du film :" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="txtTitre" promptText="Ex: Matrix"/>
+
+        <Label text="Genre :" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="txtGenre" promptText="Ex: Science-Fiction"/>
+
+        <Label text="Durée (en minutes) :" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="txtDuree" promptText="Ex: 136"/>
+
+        <Label text="Synopsis :" style="-fx-font-weight: bold;"/>
+        <TextArea fx:id="txtSynopsis" promptText="Résumé du film..." prefHeight="80" wrapText="true"/>
+
+        <Label text="Âge minimum :" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="txtAgeMin" promptText="Ex: 12"/>
+
+        <Label text="Langue :" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="txtLangue" promptText="Ex: FR"/>
+
+        <CheckBox fx:id="chkEtat" text="Film Actif / Disponible" style="-fx-padding: 5 0 0 0;"/>
+    </VBox>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT" style="-fx-padding: 10 0 0 0;">
+        <Button text="Enregistrer"
+                onAction="#modifierFilm"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 15;"/>
+    </HBox>
+
+</VBox>

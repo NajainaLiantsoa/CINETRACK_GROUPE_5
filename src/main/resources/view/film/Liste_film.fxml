@@ -40,7 +40,7 @@
         <VBox spacing="10" styleClass="content">
 
             <TableView fx:id="tableFilms"
-                       prefHeight="450"
+                       prefHeight="650"
                        styleClass="film-table">
 
                 <columns>
@@ -77,6 +77,13 @@
                                  text="Langue"
                                  prefWidth="100"/>
 
+                    <TableColumn fx:id="colEtat"
+                                 text="Etat"
+                                 prefWidth="100"/>
+
+                    <TableColumn fx:id="colActions"
+                                 text="Actions"
+                                 prefWidth="150"/>
                 </columns>
 
                 <placeholder>
