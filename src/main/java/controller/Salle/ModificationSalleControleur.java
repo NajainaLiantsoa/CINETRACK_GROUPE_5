@@ -3,6 +3,7 @@ package controller.Salle;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import model.Salle;
+import service.SalleResultat;
 import service.SalleService;
 
 import javafx.scene.control.TextField;
@@ -50,19 +51,77 @@ public class ModificationSalleControleur {
             afficherMessage(Alert.AlertType.ERROR,"Manque d'information","vous n'avez rien rempli");
         }
         else {
-            try{
+            if(capacite_new.isEmpty()){
+                this.salle.setNomSalle(nom_new);
+            }
+            else if(nom_new.isEmpty()) {
+
+                try{
+                    capacite_new_int = Integer.parseInt(capacite_new);
+                    this.salle.setCapaciteSalle(capacite_new_int);
+
+                }catch(NumberFormatException e){
+
+                }
+
+            } else {
+
+                try{
                 capacite_new_int = Integer.parseInt(capacite_new);
                 this.salle.setNomSalle(nom_new);
                 this.salle.setCapaciteSalle(capacite_new_int);
 
-                salleService.UpdateSalle(this.salle);
+                }catch(NumberFormatException e){
 
-                Stage stage = (Stage) nomSalle.getScene().getWindow();
-                stage.close();
-
-            }catch(NumberFormatException e){
-
+                }
             }
+            SalleResultat resultat_update = salleService.UpdateSalle(this.salle);
+
+            switch (resultat_update) {
+
+                case INSERTION_REUSSIE:
+                    afficherMessage(
+                            Alert.AlertType.INFORMATION,
+                            "Modification réussie",
+                            "Les informations de la salle ont été modifiées avec succès."
+                    );
+                    break;
+
+                case SALLE_NULL:
+                    afficherMessage(
+                            Alert.AlertType.ERROR,
+                            "Salle introuvable",
+                            "Aucune salle valide n'a été sélectionnée pour la modification."
+                    );
+                    break;
+
+                case NOM_EXISTANT:
+                    afficherMessage(
+                            Alert.AlertType.WARNING,
+                            "Nom déjà utilisé",
+                            "Une autre salle possède déjà ce nom. Veuillez choisir un nom différent."
+                    );
+                    break;
+
+                case CAPACITE_INVALIDE:
+                    afficherMessage(
+                            Alert.AlertType.WARNING,
+                            "Capacité invalide",
+                            "La capacité de la salle doit être supérieure ou égale à 1."
+                    );
+                    break;
+
+                case ERREUR_INSERTION:
+                    afficherMessage(
+                            Alert.AlertType.ERROR,
+                            "Échec de la modification",
+                            "Une erreur est survenue lors de la modification. Veuillez réessayer."
+                    );
+                    break;
+            }
+
+            Stage stage = (Stage) nomSalle.getScene().getWindow();
+            stage.close();
         }
     }
 }
