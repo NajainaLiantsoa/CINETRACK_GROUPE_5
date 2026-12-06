@@ -14,11 +14,9 @@
 
     <Label fx:id="lblIdSalle" text="Modifier une salle"/>
 
-    <TextField fx:id="nomSalle"
-               promptText="Nom de la salle"/>
+    <TextField fx:id="nomSalle" promptText="Nom de la salle"/>
 
-    <TextField fx:id="capaciteSalle"
-               promptText="Capacité"/>
+    <TextField fx:id="capaciteSalle" promptText="Capacité"/>
 
     <Button layoutX="463.0" layoutY="35.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="115.0" text="Modifier" onAction="#modifierSalle" />
 
