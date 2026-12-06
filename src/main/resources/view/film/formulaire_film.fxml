@@ -20,7 +20,7 @@
 <BorderPane prefHeight="700.0" prefWidth="950.0" styleClass="root-layout" stylesheets="@../../assets/films.css"
             xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="controller.Film.FilmController">
+            fx:controller="controller.Film.AjoutFilmController">
   <left>
     <fx:include fx:id="sidebar" source="../layout/sidebar.fxml"/>
   </left>

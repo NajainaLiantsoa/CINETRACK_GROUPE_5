@@ -3,14 +3,12 @@ package controller.Film;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
 import model.Film;
 import service.FilmService;
 
-import java.time.ZoneId;
 import java.sql.Date;
 
-public class FilmController {
+public class AjoutFilmController {
 
     private FilmService filmService;
 
@@ -49,7 +47,7 @@ public class FilmController {
     private TableColumn<Film, String> colLangue;
 
 
-    public FilmController() {
+    public AjoutFilmController() {
         this.filmService = new FilmService();
     }
 
