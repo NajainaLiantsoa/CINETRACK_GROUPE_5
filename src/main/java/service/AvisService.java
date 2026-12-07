@@ -1,6 +1,6 @@
 package service;
 
-import dao.AvisDAO;
+import dao.Avis.AvisDAO;
 
 public class AvisService {
 

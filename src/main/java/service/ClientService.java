@@ -1,6 +1,6 @@
 package service;
 
-import dao.ClientDAO;
+import dao.Client.ClientDAO;
 
 public class ClientService {
 
