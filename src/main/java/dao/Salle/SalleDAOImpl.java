@@ -60,9 +60,30 @@ public class SalleDAOImpl implements SalleDAO {
     }
 
     @Override
-    public Salle rechercherSalle(int idSalle) {
-        // Requête SELECT WHERE
-        return null;
+    public Salle getSalleById(int idSalle) {
+        Salle SalleRecupId = null;
+
+        String Requete_seletionner_salle = "SELECT id_salle,nom_salle,capacite_salle,statut_salle FROM Salle WHERE id_salle = ?";
+
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(Requete_seletionner_salle)) {
+
+            ps.setInt(1,idSalle);
+            ResultSet Salle_base = ps.executeQuery();
+
+            if(Salle_base.next()){
+                String nom_salle = Salle_base.getString("nom_salle");
+                int capacite = Salle_base.getInt("capacite_salle");
+                boolean status = Salle_base.getBoolean("statut_salle");
+
+                SalleRecupId = new Salle(idSalle,nom_salle,capacite,status);
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return SalleRecupId;
     }
 
     @Override

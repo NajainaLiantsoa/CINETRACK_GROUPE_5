@@ -14,7 +14,7 @@ public interface SalleDAO {
 
     void supprimerSalle(int idSalle);
 
-    Salle rechercherSalle(int idSalle);
+    Salle getSalleById(int idSalle);
 
     List<Salle> getAllSalles();
 }

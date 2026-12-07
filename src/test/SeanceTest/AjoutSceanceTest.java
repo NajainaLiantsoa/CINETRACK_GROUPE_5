@@ -12,7 +12,7 @@ import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class SceanceTest {
+public class AjoutSceanceTest {
 
     @Test
     public void testAfficherSceance() throws Exception{

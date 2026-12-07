@@ -13,7 +13,7 @@ import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class SalleTest {
+public class ListeSalleTest {
 
     @Test
     public void testAfficherInterfaceSalle() throws Exception {

@@ -4,7 +4,10 @@ import model.Seance;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import database.DatabaseConnection;
 
@@ -51,6 +54,28 @@ public class SeanceDAOImpl implements SeanceDAO {
 
     @Override
     public List<Seance> getAllSeances() {
-        return List.of();
+        List<Seance> Liste_seance = new ArrayList<>();
+
+        String requete_recuperation_seance = "SELECT * FROM seance";
+
+        try(Connection connexion = DatabaseConnection.getConnection();
+        PreparedStatement statement = connexion.prepareStatement(requete_recuperation_seance);
+        ResultSet requete_resultat = statement.executeQuery();
+        ){
+            while (requete_resultat.next()){
+                int seance_id = requete_resultat.getInt("id_seance");
+                int film_id = requete_resultat.getInt("id_film");
+                int salle_id = requete_resultat.getInt("id_salle");
+                LocalDateTime datetime = requete_resultat.getTimestamp("date_heure_debut").toLocalDateTime();
+
+                Seance ligne_seance = new Seance(seance_id,film_id,salle_id,datetime);
+                Liste_seance.add(ligne_seance);
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return Liste_seance;
     }
 }

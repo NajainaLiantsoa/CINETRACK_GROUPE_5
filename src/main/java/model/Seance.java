@@ -3,9 +3,11 @@ package model;
 import java.time.LocalDateTime;
 
 public class Seance {
-      private int idSeance;
+    private int idSeance;
     private int idFilm;
+    private String titreFilm;
     private int idSalle;
+    private String nomSalle;
     private LocalDateTime datTimeSeance;
 
 
@@ -33,6 +35,10 @@ public class Seance {
         this.idFilm = idFilm;
     }
 
+    public String getTitreFilm(){return this.titreFilm; }
+
+    public void setTitreFilm(String titre){ this.titreFilm = titre;}
+
     public int getIdSalle() {
         return this.idSalle;
     }
@@ -40,6 +46,10 @@ public class Seance {
     public void setIdSalle(int idSalle) {
         this.idSalle = idSalle;
     }
+
+    public String getNomSalle() {return this.nomSalle; }
+
+    public void setNomSalle(String nom) { this.nomSalle = nom; }
 
     public LocalDateTime getDateSeance() {
         return this.datTimeSeance;

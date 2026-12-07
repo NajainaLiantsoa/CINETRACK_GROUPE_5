@@ -12,7 +12,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 
-public class SeanceControleur {
+public class AjoutSeanceControleur {
     @FXML
     private ComboBox<Salle> cbSalle;
     @FXML
@@ -28,6 +28,13 @@ public class SeanceControleur {
     public void initialize(){
         recupererListefilm();
         recupererListeSalle();
+    }
+
+    public void Clear_champ_formulaire(){
+        dpDateSeance.setValue(null);
+        txtHeureDebut.clear();
+        cbSalle.setValue(null);
+        cbFilm.setValue(null);
     }
      public void recupererListeSalle(){
          List<Salle> liste_des_salles = seanceService.Salle_disponible();
@@ -54,5 +61,6 @@ public class SeanceControleur {
         LocalDate dateseance = dpDateSeance.getValue();
         LocalTime heureseance = LocalTime.parse(txtHeureDebut.getText());
         boolean is_ajouter = seanceService.Insertion_Seance(idFilm,idSalle,dateseance,heureseance);
+         Clear_champ_formulaire();
      }
 }

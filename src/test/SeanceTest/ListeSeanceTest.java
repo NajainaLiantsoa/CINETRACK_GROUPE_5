@@ -1,4 +1,4 @@
-package FilmTest;
+package SeanceTest;
 
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -12,25 +12,24 @@ import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class Filmtest {
+public class ListeSeanceTest {
 
     @Test
-    public void testAfficherInterfaceSalle() throws Exception {
-
+    public void testAfficherListeSceance() throws Exception{
         CountDownLatch latch = new CountDownLatch(1);
 
         Platform.startup(() -> {
             try {
 
                 FXMLLoader loader = new FXMLLoader(
-                        getClass().getResource("/view/film/Liste_film.fxml")
+                        getClass().getResource("/view/seance/Liste_seance.fxml")
                 );
 
                 Parent root = loader.load();
 
                 Stage stage = new Stage();
                 stage.setScene(new Scene(root));
-                stage.setTitle("CINETRACK - Gestion des salles");
+                stage.setTitle("CINETRACK - Gestion des seances");
 
                 stage.show();
 
@@ -51,4 +50,5 @@ public class Filmtest {
 
         Platform.exit();
     }
+
 }

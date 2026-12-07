@@ -12,7 +12,7 @@ public interface FilmDAO {
 
     void supprimerFilm(int idFilm);
 
-    Film rechercherFilm(int idFilm);
+    Film getFilmById(int idFilm);
 
     List<Film> getAllFilms();
 }

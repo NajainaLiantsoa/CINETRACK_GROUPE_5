@@ -67,9 +67,33 @@ public class FilmDAOImpl implements FilmDAO {
     }
 
     @Override
-    public Film rechercherFilm(int idFilm) {
-        // Code SQL SELECT WHERE
-        return null;
+    public Film getFilmById(int idFilm) {
+        Film filmRecupId = null;
+        String requete_select_All = "SELECT * FROM film WHERE id_film = ?";
+
+        try(Connection connexion = DatabaseConnection.getConnection();
+            PreparedStatement statement = connexion.prepareStatement(requete_select_All)){
+
+            statement.setInt(1,idFilm);
+            ResultSet film_base = statement.executeQuery();
+
+            if(film_base.next()){
+                String titre = film_base.getString("titre_film");
+                String genre = film_base.getString("genre_film");
+                int duree = film_base.getInt("duree_film");
+                String synopsis = film_base.getString("synopsis_film");
+                Date date_sortie = film_base.getDate("date_sortie");
+                int age_min = film_base.getInt("age_minimum");
+                String langue = film_base.getString("langue");
+                Boolean etat = film_base.getBoolean("etat");
+
+                filmRecupId = new Film(idFilm,titre,genre,duree,synopsis,date_sortie,age_min,langue,etat);
+            }
+
+        }catch (SQLException e){}
+        // Code SQL SELECT
+        
+        return filmRecupId;
     }
 
     @Override

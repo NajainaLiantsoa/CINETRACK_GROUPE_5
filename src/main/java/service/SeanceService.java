@@ -35,4 +35,18 @@ public class SeanceService {
         return  is_insert;
     }
 
+    public List<Seance> Recuperer_all_seance() {
+        List<Seance> Les_seances = seanceDAO.getAllSeances();
+
+        for(Seance ligne : Les_seances){
+            String nomSalle = salleDAO.getSalleById(ligne.getIdSalle()).getNomSalle();
+            String nomFilm = filmDAO.getFilmById(ligne.getIdFilm()).getTitreFilm();
+
+            ligne.setTitreFilm(nomFilm);
+            ligne.setNomSalle(nomSalle);
+        }
+
+        return Les_seances;
+    }
+
 }
