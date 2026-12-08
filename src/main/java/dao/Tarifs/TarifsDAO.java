@@ -6,7 +6,7 @@ import model.Tarifs;
 
 public interface TarifsDAO {
 
-    void insertTarif(Tarifs tarif);
+    boolean insertTarif(Tarifs tarifs);
 
     void modifierTarif(Tarifs tarif);
 

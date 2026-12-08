@@ -33,6 +33,10 @@
                 <TableColumn fx:id="colDateHeureDebut"
                              text="Date et heure de début"
                              prefWidth="280"/>
+
+                <TableColumn fx:id="colActions"
+                             text="Actions" />
+
             </columns>
 
             <placeholder>

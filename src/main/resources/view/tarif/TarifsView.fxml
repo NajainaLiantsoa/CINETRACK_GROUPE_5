@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" spacing="18.0" prefWidth="680.0" prefHeight="540.0"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.Tarifs.TarifsController">
+
+    <padding>
+        <Insets top="20.0" right="25.0" bottom="20.0" left="25.0" />
+    </padding>
+
+    <Label text="Gestion des Tarifs">
+        <font>
+            <Font name="System Bold" size="20.0" />
+        </font>
+    </Label>
+
+    <GridPane hgap="12.0" vgap="12.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="110.0" prefWidth="120.0" />
+            <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
+        </columnConstraints>
+
+        <rowConstraints>
+            <RowConstraints minHeight="32.0" />
+            <RowConstraints minHeight="32.0" />
+            <RowConstraints minHeight="32.0" />
+        </rowConstraints>
+
+        <Label text="Nom du tarif :" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+        <TextField fx:id="txtnomtarifs" promptText="Ex : Tarif Standard"
+                   GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+        <Label text="Description :" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+        <TextField fx:id="txtdsctarifs" promptText="Description du tarif"
+                   GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+        <Label text="Prix :" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+        <TextField fx:id="txtprxtarifs" promptText="Ex : 50"
+                   GridPane.rowIndex="2" GridPane.columnIndex="1" />
+    </GridPane>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Button text="Ajouter" onAction="#handleAjouterTarif" defaultButton="true"
+                prefWidth="110.0" prefHeight="34.0" />
+    </HBox>
+
+    <TableView fx:id="tableTarifs" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colIdTarif" text="ID" prefWidth="60.0" />
+            <TableColumn fx:id="colNomTarif" text="Nom" prefWidth="150.0" />
+            <TableColumn fx:id="colDescTarif" text="Description" prefWidth="240.0" />
+            <TableColumn fx:id="colPrixTarif" text="Prix" prefWidth="90.0" />
+            <TableColumn fx:id="colStatutTarif" text="Actif" prefWidth="80.0" />
+        </columns>
+    </TableView>
+
+</VBox>

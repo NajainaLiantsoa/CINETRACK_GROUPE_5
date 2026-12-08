@@ -41,7 +41,6 @@ public class ListeSalleTest {
                 latch.countDown();
             }
         });
-
         assertTrue(
                 latch.await(10, TimeUnit.SECONDS),
                 "Le démarrage de JavaFX a échoué"

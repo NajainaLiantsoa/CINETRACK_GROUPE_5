@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="16.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.seance.ModifierSeanceControleur">
+    <padding>
+        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+    </padding>
+
+    <Label fx:id="lblIdSeanc" text="Modifier la séance">
+        <font>
+            <Font name="System Bold" size="16.0"/>
+        </font>
+    </Label>
+
+    <GridPane hgap="12.0" vgap="12.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120.0" prefWidth="140.0"/>
+            <ColumnConstraints minWidth="200.0" prefWidth="260.0" hgrow="ALWAYS"/>
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints minHeight="30.0"/>
+            <RowConstraints minHeight="30.0"/>
+            <RowConstraints minHeight="30.0"/>
+            <RowConstraints minHeight="30.0"/>
+        </rowConstraints>
+
+        <Label text="Salle :" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbSalle" maxWidth="Infinity" promptText="Choisir une salle"
+                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Film :" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbFilm" maxWidth="Infinity" promptText="Choisir un film"
+                  GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Date de séance :" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="dpDateSeance" maxWidth="Infinity" promptText="JJ/MM/AAAA"
+                    GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Heure de début :" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtHeureDebut" promptText="ex. 14:30"
+                   GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Button text="Enregistrer" onAction="#modifierSeance" defaultButton="true"/>
+    </HBox>
+</VBox>

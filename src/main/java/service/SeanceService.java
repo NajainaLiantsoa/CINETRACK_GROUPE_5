@@ -24,21 +24,24 @@ public class SeanceService {
         this.seanceDAO = new SeanceDAOImpl();
     }
 
-    public List<Salle> Salle_disponible(){ return salleDAO.getAllSalles();}
-    public List<Film> Film_disponible(){ return filmDAO.getAllFilms(); }
+    public List<Salle> Salle_disponible() {
+        return salleDAO.getAllSalles();
+    }
 
-    public boolean Insertion_Seance(int idFilm, int idSalle, LocalDate date_sceance , LocalTime heure ){
-        boolean is_insert = false;
+    public List<Film> Film_disponible() {
+        return filmDAO.getAllFilms();
+    }
+
+    public boolean Insertion_Seance(int idFilm, int idSalle, LocalDate date_sceance, LocalTime heure) {
         LocalDateTime dateheure = LocalDateTime.of(date_sceance, heure);
-        Seance seance_Aouter = new Seance(1,idFilm,idSalle,dateheure);
-        boolean is_ajout = seanceDAO.insererSeance(seance_Aouter);
-        return  is_insert;
+        Seance seance_Aouter = new Seance(1, idFilm, idSalle, dateheure);
+        return seanceDAO.insererSeance(seance_Aouter);
     }
 
     public List<Seance> Recuperer_all_seance() {
         List<Seance> Les_seances = seanceDAO.getAllSeances();
 
-        for(Seance ligne : Les_seances){
+        for (Seance ligne : Les_seances) {
             String nomSalle = salleDAO.getSalleById(ligne.getIdSalle()).getNomSalle();
             String nomFilm = filmDAO.getFilmById(ligne.getIdFilm()).getTitreFilm();
 
@@ -49,4 +52,27 @@ public class SeanceService {
         return Les_seances;
     }
 
+    public void modifierSeance(Seance seance) {
+        if (seance == null) {
+            return;
+        }
+
+        Salle salle = salleDAO.getSalleById(seance.getIdSalle());
+        Film film = filmDAO.getFilmById(seance.getIdFilm());
+
+        if (salle != null) {
+            seance.setNomSalle(salle.getNomSalle());
+        }
+        if (film != null) {
+            seance.setTitreFilm(film.getTitreFilm());
+        }
+
+        seanceDAO.modifierSeance(seance);
+    }
+
+    public void modifierSeance(int idSeance, int idFilm, int idSalle, LocalDate dateSeance, LocalTime heure) {
+        LocalDateTime dateHeure = LocalDateTime.of(dateSeance, heure);
+        Seance seanceModifiee = new Seance(idSeance, idFilm, idSalle, dateHeure);
+        modifierSeance(seanceModifiee);
+    }
 }

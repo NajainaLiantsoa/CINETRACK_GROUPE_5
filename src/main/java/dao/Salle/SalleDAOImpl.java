@@ -23,10 +23,11 @@ public class SalleDAOImpl implements SalleDAO {
             ps.setInt(2, salle.getCapaciteSalle());
 
             ps.executeUpdate();
-
             return true;
 
         } catch (SQLException e) {
+
+            e.printStackTrace();
             return false;
         }
     }

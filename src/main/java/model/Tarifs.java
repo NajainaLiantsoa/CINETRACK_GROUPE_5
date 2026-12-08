@@ -5,10 +5,10 @@ public class Tarifs {
     private String nomTarif;
     private String descriptionTarifs;
     private double prixTarifs;
-    private String statutTarifs;
+    private boolean statutTarifs;
 
 
-    public Tarifs(int idTarif, String nomTarif, String descriptionTarifs, double prixTarifs, String statutTarifs) {
+    public Tarifs(int idTarif, String nomTarif, String descriptionTarifs, double prixTarifs, boolean statutTarifs) {
         this.idTarif = idTarif;
         this.nomTarif = nomTarif;
         this.descriptionTarifs = descriptionTarifs;
@@ -49,13 +49,11 @@ public class Tarifs {
         this.prixTarifs = prixTarifs;
     }
 
-    public String getStatutTarifs() {
+    public boolean getStatutTarifs() {
         return this.statutTarifs;
     }
 
-    public void setStatutTarifs(String statutTarifs) {
+    public void setStatutTarifs(boolean statutTarifs) {
         this.statutTarifs = statutTarifs;
     }
-
-
 }
