@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane prefHeight="700.0" prefWidth="950.0" styleClass="root-layout" stylesheets="@../../assets/formulaire_utilisateur.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.UserControleur">
+
+   <!-- ========================================================================= -->
+   <!-- BARRE LATÉRALE MUTUALISÉE                                                 -->
+   <!-- ========================================================================= -->
+   <left>
+      <fx:include fx:id="sidebar" source="../layout/sidebar.fxml" />
+   </left>
+
+   <!-- ========================================================================= -->
+   <!-- FORMULAIRE D'AJOUT D'UTILISATEUR                                          -->
+   <!-- ========================================================================= -->
+   <center>
+      <ScrollPane fitToWidth="true" styleClass="content-scroll" BorderPane.alignment="CENTER">
+         <content>
+            <VBox spacing="18.0" styleClass="main-content">
+               <children>
+                  <!-- En-tête -->
+                  <HBox alignment="CENTER_LEFT" spacing="12.0">
+                     <children>
+                        <VBox spacing="2.0">
+                           <children>
+                              <Text fx:id="txtTitrePage" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="page-title" text="Ajouter un utilisateur" />
+                              <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="page-subtitle" text="Créez un compte d'accès pour un membre du personnel" />
+                           </children>
+                        </VBox>
+                        <Pane HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" onAction="#onAnnuler" styleClass="btn-secondary" text="Retour à la liste" />
+                     </children>
+                  </HBox>
+
+                  <!-- Formulaire structuré en carte blanche -->
+                  <VBox maxWidth="740.0" spacing="18.0" styleClass="content-box">
+                     <children>
+                        <Label styleClass="box-title" text="Informations du compte" />
+
+                        <GridPane hgap="16.0" vgap="14.0">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="340.0" />
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="340.0" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                           </rowConstraints>
+                           <children>
+                              <!-- Nom utilisateur -->
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <Label styleClass="field-label" text="Nom d'utilisateur *" />
+                                    <TextField fx:id="txtNomUtilisateur" promptText="Ex: Marie Martin" styleClass="form-input" />
+                                 </children>
+                              </VBox>
+
+                              <!-- Email -->
+                              <VBox spacing="4.0" GridPane.columnIndex="1">
+                                 <children>
+                                    <Label styleClass="field-label" text="Adresse email *" />
+                                    <TextField fx:id="txtEmailUtilisateur" promptText="Ex: marie@cinetrack.com" styleClass="form-input" />
+                                 </children>
+                              </VBox>
+
+                              <!-- Mot de passe -->
+                              <VBox spacing="4.0" GridPane.rowIndex="1">
+                                 <children>
+                                    <Label styleClass="field-label" text="Mot de passe *" />
+                                    <PasswordField fx:id="txtMotDePasse" promptText="••••••••" styleClass="form-input" />
+                                 </children>
+                              </VBox>
+
+                              <!-- Rôle -->
+                              <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                 <children>
+                                    <Label styleClass="field-label" text="Rôle *" />
+                                    <ComboBox fx:id="cbRole" maxWidth="1.7976931348623157E308" promptText="Administrateur / Caissier / Gestionnaire" styleClass="form-input" />
+                                 </children>
+                              </VBox>
+
+                              <!-- Date de création -->
+                              <VBox spacing="4.0" GridPane.rowIndex="2">
+                                 <children>
+                                    <Label styleClass="field-label" text="Date de création *" />
+                                    <DatePicker fx:id="dpDateCreation" maxWidth="1.7976931348623157E308" promptText="JJ/MM/AAAA" styleClass="form-input" />
+                                 </children>
+                              </VBox>
+
+                              <!-- Statut -->
+                              <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                 <children>
+                                    <Label styleClass="field-label" text="Statut *" />
+                                    <ComboBox fx:id="cbStatut" maxWidth="1.7976931348623157E308" promptText="Actif / Inactif" styleClass="form-input" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </GridPane>
+
+                        <Label fx:id="lblMessage" managed="false" styleClass="field-label" text="" visible="false" />
+
+                        <!-- Boutons d'enregistrement -->
+                        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#onAnnuler" styleClass="btn-secondary" text="Annuler" />
+                              <Button fx:id="btnEnregistrer" mnemonicParsing="false" onAction="#onEnregistrer" styleClass="btn-primary" text="Enregistrer l'utilisateur" />
+                           </children>
+                           <VBox.margin>
+                              <Insets top="8.0" />
+                           </VBox.margin>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+</BorderPane>

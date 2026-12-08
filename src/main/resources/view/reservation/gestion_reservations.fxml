@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane prefHeight="720.0" prefWidth="1100.0" styleClass="root-layout" stylesheets="@../../assets/gestion_reservations.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ReservationControleur">
+
+   <left>
+      <fx:include fx:id="sidebar" source="../layout/sidebar.fxml" />
+   </left>
+
+   <center>
+      <ScrollPane fitToWidth="true" styleClass="content-scroll" BorderPane.alignment="CENTER">
+         <content>
+            <VBox spacing="16.0" styleClass="main-content">
+               <children>
+                  <!-- En-tête : Titre & Actions principales -->
+                  <HBox alignment="CENTER_LEFT" spacing="12.0">
+                     <children>
+                        <VBox spacing="2.0">
+                           <children>
+                              <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="page-title" text="Gestion des réservations" />
+                              <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="page-subtitle" text="Suivi des billets émis, séances réservées et statuts" />
+                           </children>
+                        </VBox>
+                        <Pane HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnModifierReservation" mnemonicParsing="false" onAction="#onModifierReservation" styleClass="btn-secondary" text="Modifier la sélection" />
+                        <Button fx:id="btnSupprimerReservation" mnemonicParsing="false" onAction="#onSupprimerReservation" styleClass="btn-danger" text="Annuler / Supprimer" />
+                        <Button fx:id="btnNouvelleReservation" mnemonicParsing="false" onAction="#onNouvelleReservation" styleClass="btn-primary" text="Nouvelle réservation" />
+                     </children>
+                  </HBox>
+
+                  <!-- Barre de recherche et de filtres -->
+                  <VBox spacing="10.0" styleClass="content-box">
+                     <children>
+                        <Label styleClass="box-title" text="Filtres et recherche" />
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                           <children>
+                              <!-- Recherche Billet / Client -->
+                              <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="field-label" text="Numéro de billet ou client" />
+                                    <TextField fx:id="txtRecherche" promptText="Rechercher par N° billet ou nom du client..." styleClass="form-input" />
+                                 </children>
+                              </VBox>
+
+                              <!-- Filtre Statut -->
+                              <VBox prefWidth="170.0" spacing="4.0">
+                                 <children>
+                                    <Label styleClass="field-label" text="Statut" />
+                                    <ComboBox fx:id="cbFiltreStatut" maxWidth="1.7976931348623157E308" promptText="Tous les statuts" styleClass="form-input" />
+                                 </children>
+                              </VBox>
+
+                              <!-- Filtre Date -->
+                              <VBox prefWidth="160.0" spacing="4.0">
+                                 <children>
+                                    <Label styleClass="field-label" text="Date" />
+                                    <DatePicker fx:id="dpFiltreDate" maxWidth="1.7976931348623157E308" promptText="JJ/MM/AAAA" styleClass="form-input" />
+                                 </children>
+                              </VBox>
+
+                              <!-- Boutons de filtrage -->
+                              <VBox alignment="BOTTOM_LEFT" spacing="4.0">
+                                 <children>
+                                    <HBox spacing="8.0">
+                                       <children>
+                                          <Button fx:id="btnRechercher" mnemonicParsing="false" onAction="#onRechercher" styleClass="btn-primary" text="Filtrer" />
+                                          <Button fx:id="btnReinitialiser" mnemonicParsing="false" onAction="#onReinitialiser" styleClass="btn-secondary" text="Réinitialiser" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+
+                  <!-- Tableau des réservations -->
+                  <VBox spacing="8.0" styleClass="content-box" VBox.vgrow="ALWAYS">
+                     <children>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label styleClass="box-title" text="Liste des réservations enregistrées" />
+                              <Pane HBox.hgrow="ALWAYS" />
+                              <Label fx:id="lblTotalReservations" styleClass="page-subtitle" text="0 réservation enregistrée" />
+                           </children>
+                        </HBox>
+
+                        <TableView fx:id="tableReservations" minHeight="340.0" prefHeight="400.0" VBox.vgrow="ALWAYS">
+                           <columns>
+                              <TableColumn fx:id="colId" prefWidth="55.0" text="ID" />
+                              <TableColumn fx:id="colNumeroBillet" prefWidth="130.0" text="N° Billet" />
+                              <TableColumn fx:id="colClient" prefWidth="160.0" text="Client" />
+                              <TableColumn fx:id="colSeance" prefWidth="180.0" text="Séance" />
+                              <TableColumn fx:id="colTarif" prefWidth="110.0" text="Tarif" />
+                              <TableColumn fx:id="colDate" prefWidth="110.0" text="Date" />
+                              <TableColumn fx:id="colStatut" prefWidth="110.0" text="Statut" />
+                           </columns>
+                           <columnResizePolicy>
+                              <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                           </columnResizePolicy>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+</BorderPane>

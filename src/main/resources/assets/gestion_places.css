@@ -1,0 +1,240 @@
+/* ==========================================================================
+   CineTrack - Style CSS pour la Gestion des Places (gestion_places.fxml)
+   Palette :
+     - Blanc pur     : #FFFFFF (Fond principal des cartes et champs)
+     - Bleu marine   : #0B1F3A (Titres, écran, sélection)
+     - Or champagne  : #D4AF37 (Focus, survol, accent discret)
+     - Beige ivoire  : #F5F0E8 (Fond global doux)
+     - Argent doux   : #C0C0C0 (Bordures douces, séparateurs)
+   ========================================================================== */
+
+.root-layout {
+    -fx-background-color: #F5F0E8;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.content-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.main-content {
+    -fx-padding: 24px 28px;
+}
+
+/* Titres */
+.page-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-fill: #0B1F3A;
+}
+
+.page-subtitle {
+    -fx-font-size: 12px;
+    -fx-fill: #666666;
+}
+
+/* Panneaux blancs */
+.content-box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #C0C0C0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 16px 18px;
+}
+
+.box-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0B1F3A;
+}
+
+/* Champs de sélection */
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0B1F3A;
+}
+
+.form-input {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #C0C0C0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 7px 10px;
+    -fx-font-size: 12px;
+    -fx-text-fill: #111111;
+}
+
+.form-input:focused {
+    -fx-border-color: #D4AF37;
+    -fx-border-width: 1.5px;
+}
+
+.btn-primary {
+    -fx-background-color: #0B1F3A;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4px;
+    -fx-padding: 8px 14px;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #143158;
+}
+
+/* Compteurs de capacité */
+.stat-pill {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #C0C0C0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 6px 12px;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0B1F3A;
+}
+
+/* Légende des places */
+.legend-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #444444;
+}
+
+.legend-square-available {
+    -fx-background-color: #E8F5E9;
+    -fx-border-color: #2E7D32;
+    -fx-border-width: 1px;
+    -fx-background-radius: 4px 4px 2px 2px;
+    -fx-border-radius: 4px 4px 2px 2px;
+    -fx-min-width: 16px;
+    -fx-min-height: 16px;
+    -fx-max-width: 16px;
+    -fx-max-height: 16px;
+}
+
+.legend-square-occupied {
+    -fx-background-color: #FFEBEE;
+    -fx-border-color: #C62828;
+    -fx-border-width: 1px;
+    -fx-background-radius: 4px 4px 2px 2px;
+    -fx-border-radius: 4px 4px 2px 2px;
+    -fx-min-width: 16px;
+    -fx-min-height: 16px;
+    -fx-max-width: 16px;
+    -fx-max-height: 16px;
+}
+
+.legend-square-selected {
+    -fx-background-color: #0B1F3A;
+    -fx-border-color: #D4AF37;
+    -fx-border-width: 1px;
+    -fx-background-radius: 4px 4px 2px 2px;
+    -fx-border-radius: 4px 4px 2px 2px;
+    -fx-min-width: 16px;
+    -fx-min-height: 16px;
+    -fx-max-width: 16px;
+    -fx-max-height: 16px;
+}
+
+/* Barre représentant l'écran de cinéma */
+.cinema-screen {
+    -fx-background-color: #0B1F3A;
+    -fx-border-color: #D4AF37;
+    -fx-border-width: 0 0 2px 0;
+    -fx-background-radius: 4px;
+    -fx-padding: 6px 24px;
+    -fx-max-width: 480px;
+}
+
+.cinema-screen-text {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-fill: #FFFFFF;
+}
+
+.room-rear-label {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #888888;
+}
+
+/* Lettres de rangée */
+.row-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0B1F3A;
+    -fx-min-width: 22px;
+    -fx-alignment: center;
+}
+
+/* Places (carrés style fauteuil sobre) */
+.seat-btn {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px 6px 2px 2px;
+    -fx-border-radius: 6px 6px 2px 2px;
+    -fx-min-width: 42px;
+    -fx-min-height: 40px;
+    -fx-max-width: 42px;
+    -fx-max-height: 40px;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.seat-available {
+    -fx-background-color: #E8F5E9;
+    -fx-text-fill: #1B5E20;
+    -fx-border-color: #2E7D32;
+    -fx-border-width: 1px 1px 3px 1px;
+}
+
+.seat-available:hover {
+    -fx-background-color: #C8E6C9;
+    -fx-border-color: #D4AF37;
+}
+
+.seat-occupied {
+    -fx-background-color: #FFEBEE;
+    -fx-text-fill: #B71C1C;
+    -fx-border-color: #C62828;
+    -fx-border-width: 1px 1px 3px 1px;
+    -fx-opacity: 0.85;
+    -fx-cursor: default;
+}
+
+/* Panneau récapitulatif latéral */
+.summary-row {
+    -fx-padding: 7px 0;
+    -fx-border-color: #ECE8E0;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.summary-key {
+    -fx-font-size: 12px;
+    -fx-text-fill: #666666;
+}
+
+.summary-val {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0B1F3A;
+}
+
+.summary-val-green {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1B5E20;
+}
+
+.summary-val-red {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #B71C1C;
+}
