@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane prefHeight="720.0" prefWidth="1100.0" styleClass="root-layout" stylesheets="@../../assets/gestion_places.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.PlaceController">
+  <left>
+    <fx:include fx:id="sidebar" source="../layout/sidebar.fxml"/>
+  </left>
+
+  <center>
+    <ScrollPane fitToWidth="true" styleClass="content-scroll" BorderPane.alignment="CENTER">
+      <content>
+        <VBox spacing="16.0" styleClass="main-content">
+          <children>
+            <!-- En-tête de page -->
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+              <children>
+                <VBox spacing="2.0">
+                  <children>
+                    <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="page-title" text="Gestion des places"/>
+                    <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="page-subtitle" text="Visualisation et disponibilité des sièges de la salle"/>
+                  </children>
+                </VBox>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblCapacite" styleClass="stat-pill" text="Capacité : 60 places"/>
+                <Label fx:id="lblDisponibles" styleClass="stat-pill" text="Disponibles : -"/>
+                <Label fx:id="lblOccupees" styleClass="stat-pill" text="Occupées : -"/>
+              </children>
+            </HBox>
+            <!-- Sélection de la salle et de la séance -->
+            <VBox spacing="10.0" styleClass="content-box">
+              <children>
+                <Label styleClass="box-title" text="Sélection de la salle et de la séance"/>
+                <HBox alignment="BOTTOM_LEFT" spacing="14.0">
+                  <children>
+                    <VBox prefWidth="240.0" spacing="4.0">
+                      <children>
+                        <Label styleClass="field-label" text="Salle"/>
+                        <ComboBox fx:id="cbSalle" maxWidth="1.7976931348623157E308" promptText="Sélectionnez une salle" styleClass="form-input"/>
+                      </children>
+                    </VBox>
+                    <VBox prefWidth="280.0" spacing="4.0">
+                      <children>
+                        <Label styleClass="field-label" text="Séance"/>
+                        <ComboBox fx:id="cbSeance" maxWidth="1.7976931348623157E308" promptText="Sélectionnez une séance" styleClass="form-input"/>
+                      </children>
+                    </VBox>
+                    <Button fx:id="btnActualiser" mnemonicParsing="false" onAction="#onActualiser" styleClass="btn-primary" text="Afficher le plan"/>
+                  </children>
+                </HBox>
+              </children>
+            </VBox>
+            <!-- Plan des places -->
+            <VBox alignment="TOP_CENTER" spacing="18.0" styleClass="content-box" VBox.vgrow="ALWAYS">
+              <children>
+                <!-- En-tête du plan + Légende -->
+                <HBox alignment="CENTER_LEFT" spacing="16.0">
+                  <children>
+                    <Label styleClass="box-title" text="Plan de la salle"/>
+                    <Pane HBox.hgrow="ALWAYS"/>
+                    <HBox alignment="CENTER" spacing="6.0">
+                      <children>
+                        <Pane styleClass="legend-square-available"/>
+                        <Label styleClass="legend-label" text="Disponible"/>
+                      </children>
+                    </HBox>
+                    <HBox alignment="CENTER" spacing="6.0">
+                      <children>
+                        <Pane styleClass="legend-square-occupied"/>
+                        <Label styleClass="legend-label" text="Indisponible"/>
+                      </children>
+                    </HBox>
+                  </children>
+                </HBox>
+                <!-- Écran de projection -->
+                <StackPane styleClass="cinema-screen">
+                  <children>
+                    <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="cinema-screen-text" text="ÉCRAN DE PROJECTION"/>
+                  </children>
+                  <VBox.margin>
+                    <Insets bottom="6.0" top="4.0"/>
+                  </VBox.margin>
+                </StackPane>
+                <!-- Grille des places (carrés) -->
+                <GridPane fx:id="gridPlaces" alignment="CENTER" hgap="8.0" vgap="8.0">
+                  <padding>
+                    <Insets bottom="12.0" left="12.0" right="12.0" top="4.0"/>
+                  </padding>
+                </GridPane>
+              </children>
+            </VBox>
+          </children>
+        </VBox>
+      </content>
+    </ScrollPane>
+  </center>
+</BorderPane>

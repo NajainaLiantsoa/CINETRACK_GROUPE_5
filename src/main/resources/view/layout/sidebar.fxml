@@ -28,6 +28,9 @@
       <Button fx:id="btnSalles" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onNavigateSalles" styleClass="nav-item" text="Salles et places" />
       <Button fx:id="btnTarifs" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onNavigateTarifs" styleClass="nav-item" text="Tarification" />
       <Button fx:id="btnReservations" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onNavigateReservations" styleClass="nav-item" text="Réservations" />
+      <Button fx:id="btnClients" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onNavigateClients" styleClass="nav-item" text="Clients" />
+      <Button fx:id="btnAvis" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onNavigateAvis" styleClass="nav-item" text="Avis" />
+      <Button fx:id="btnUtilisateurs" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onNavigateUtilisateurs" styleClass="nav-item" text="Utilisateurs" />
 
       <Pane VBox.vgrow="ALWAYS" />
 

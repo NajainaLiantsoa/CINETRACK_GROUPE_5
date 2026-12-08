@@ -6,13 +6,15 @@ public class Client {
     private int idClient;
     private String nomClient;
     private String telephoneClient;
+    private String EmailClient;
     private LocalDate dateCreationClient;
 
 
-    public Client(int idClient, String nomClient, String telephoneClient, LocalDate dateCreationClient) {
+    public Client(int idClient, String nomClient, String telephoneClient, String EmailClient, LocalDate dateCreationClient) {
         this.idClient = idClient;
         this.nomClient = nomClient;
         this.telephoneClient = telephoneClient;
+        this.EmailClient = EmailClient;
         this.dateCreationClient = dateCreationClient;
     }
 
@@ -40,6 +42,10 @@ public class Client {
     public void setTelephoneClient(String telephoneClient) {
         this.telephoneClient = telephoneClient;
     }
+
+    public String getEmailClient() { return this.EmailClient; }
+
+    public void setEmailClient(String email) { this.EmailClient = email ;}
 
     public LocalDate getDateCreationClient() {
         return this.dateCreationClient;

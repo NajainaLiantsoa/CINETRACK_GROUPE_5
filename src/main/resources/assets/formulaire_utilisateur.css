@@ -1,0 +1,102 @@
+/* ==========================================================================
+   CineTrack - Style CSS pour le Formulaire Utilisateur (formulaire_utilisateur.fxml)
+   Palette :
+     - Blanc pur     : #FFFFFF (Fond principal des cartes et champs)
+     - Bleu marine   : #0B1F3A (Accentuation, boutons principaux, titres)
+     - Or champagne  : #D4AF37 (Focus, accentuation)
+     - Beige ivoire  : #F5F0E8 (Fond global doux)
+     - Argent doux   : #C0C0C0 (Bordures douces, séparateurs)
+   ========================================================================== */
+
+.root-layout {
+    -fx-background-color: #F5F0E8;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.content-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.main-content {
+    -fx-padding: 24px 28px;
+}
+
+.page-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-fill: #0B1F3A;
+}
+
+.page-subtitle {
+    -fx-font-size: 12px;
+    -fx-fill: #666666;
+}
+
+.content-box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #C0C0C0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 18px 20px;
+}
+
+.box-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0B1F3A;
+}
+
+.btn-primary {
+    -fx-background-color: #0B1F3A;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4px;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #143158;
+}
+
+.btn-secondary {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #0B1F3A;
+    -fx-font-size: 12px;
+    -fx-background-radius: 4px;
+    -fx-border-color: #C0C0C0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-padding: 7px 14px;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #F5F0E8;
+}
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0B1F3A;
+}
+
+.form-input {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #C0C0C0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 7px 10px;
+    -fx-font-size: 12px;
+    -fx-text-fill: #111111;
+}
+
+.form-input:focused {
+    -fx-border-color: #D4AF37;
+    -fx-border-width: 1.5px;
+}

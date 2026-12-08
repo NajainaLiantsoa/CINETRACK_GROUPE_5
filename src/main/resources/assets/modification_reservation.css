@@ -1,0 +1,89 @@
+/* ==========================================================================
+   CineTrack - Style CSS pour la Fenêtre de Modification de Réservation (modification_reservation.fxml)
+   Palette :
+     - Blanc pur     : #FFFFFF (Carte centrale et champs de saisie)
+     - Bleu marine   : #0B1F3A (Titres, labels, bouton principal)
+     - Or champagne  : #D4AF37 (Focus des champs, survol)
+     - Beige ivoire  : #F5F0E8 (Fond de la fenêtre)
+     - Argent doux   : #C0C0C0 (Bordures douces)
+   ========================================================================== */
+
+.root-container {
+    -fx-background-color: #F5F0E8;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.modal-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 6px;
+    -fx-border-color: #C0C0C0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-padding: 22px 26px;
+}
+
+.modal-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0B1F3A;
+}
+
+.modal-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #666666;
+}
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0B1F3A;
+}
+
+.form-input {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #C0C0C0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 7px 10px;
+    -fx-font-size: 12px;
+    -fx-text-fill: #111111;
+}
+
+.form-input:focused {
+    -fx-border-color: #D4AF37;
+    -fx-border-width: 1.5px;
+}
+
+.btn-primary {
+    -fx-background-color: #0B1F3A;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4px;
+    -fx-padding: 9px 18px;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #143158;
+    -fx-border-color: #D4AF37;
+    -fx-border-radius: 4px;
+    -fx-border-width: 1px;
+}
+
+.btn-secondary {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #0B1F3A;
+    -fx-font-size: 12px;
+    -fx-background-radius: 4px;
+    -fx-border-color: #C0C0C0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-padding: 8px 14px;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #F5F0E8;
+}
