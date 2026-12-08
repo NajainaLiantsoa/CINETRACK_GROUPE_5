@@ -1,6 +1,6 @@
 package service;
 
-import dao.TarifsDAO;
+import dao.Tarifs.TarifsDAO;
 
 public class TarifService {
 

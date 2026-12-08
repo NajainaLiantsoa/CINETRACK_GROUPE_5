@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Text?>
 
-<BorderPane prefHeight="720.0" prefWidth="1100.0" styleClass="root-layout" stylesheets="@../../assets/dashboard.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DashboardController">
+<BorderPane prefHeight="720.0" prefWidth="1100.0" styleClass="root-layout" stylesheets="@../../assets/dashboard.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.Dashboard.DashboardController">
   <left>
     <fx:include fx:id="sidebar" source="../layout/sidebar.fxml"/>
   </left>

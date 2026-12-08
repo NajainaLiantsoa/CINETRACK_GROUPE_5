@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.seance.ListeSeanceControleur"
+            prefHeight="400" prefWidth="600">
+
+    <VBox spacing="15" AnchorPane.topAnchor="15"
+          AnchorPane.leftAnchor="15"
+          AnchorPane.rightAnchor="15"
+          AnchorPane.bottomAnchor="15">
+
+        <Label text="LISTE DES SÉANCES"/>
+
+        <HBox spacing="10">
+            <Button text="Actualiser" fx:id="btnActualiser"/>
+        </HBox>
+
+        <TableView fx:id="tableSeances" VBox.vgrow="ALWAYS">
+
+            <columns>
+                <TableColumn fx:id="colIdFilm"
+                             text="ID Film"
+                             prefWidth="150"/>
+
+                <TableColumn fx:id="colIdSalle"
+                             text="ID Salle"
+                             prefWidth="150"/>
+
+                <TableColumn fx:id="colDateHeureDebut"
+                             text="Date et heure de début"
+                             prefWidth="280"/>
+            </columns>
+
+            <placeholder>
+                <Label text="Aucune séance disponible"/>
+            </placeholder>
+
+        </TableView>
+
+    </VBox>
+
+</AnchorPane>
