@@ -5,7 +5,10 @@ import model.Client;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 public class ClientDAOImpl implements ClientDAO{
@@ -45,6 +48,23 @@ public class ClientDAOImpl implements ClientDAO{
 
     @Override
     public List<Client> getAllClients() {
-        return List.of();
+        List<Client> Liste_Client = new ArrayList<>();
+
+        String requete_all_client = "SELECT * FROM Client";
+
+        try(    Connection connexion = DatabaseConnection.getConnection();
+                PreparedStatement statement = connexion.prepareStatement(requete_all_client);
+                ResultSet Les_Client = statement.executeQuery();
+                ){
+            while (Les_Client.next()){
+                LocalDate date_creation = Les_Client.getDate("date_creation_client").toLocalDate();
+                Client nouveau_client = new Client(Les_Client.getInt("id_client"),Les_Client.getString("nom_client"),
+                        Les_Client.getString("email_client"),Les_Client.getString("telephone_client"),date_creation);
+
+                Liste_Client.add(nouveau_client);
+            }
+
+        }catch (SQLException e){}
+        return Liste_Client;
     }
 }

@@ -116,13 +116,15 @@ public class FilmDAOImpl implements FilmDAO {
                 Date date_sortie = film_base.getDate("date_sortie");
                 int age_min = film_base.getInt("age_minimum");
                 String langue = film_base.getString("langue");
-                Boolean etat = film_base.getBoolean("etat");
+                Boolean etat = film_base.getBoolean("is_delete");
 
                 Film a_recuperer = new Film(id,titre,genre,duree,synopsis,date_sortie,age_min,langue,etat);
                 list_film.add(a_recuperer);
             }
 
-        }catch (SQLException e){}
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
         // Code SQL SELECT
         return list_film;
     }

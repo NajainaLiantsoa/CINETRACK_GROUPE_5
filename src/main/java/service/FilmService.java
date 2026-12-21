@@ -19,8 +19,7 @@ public class FilmService {
     }
 
     public List<Film> getAllFilms() {
-        return filmDAO.getAllFilms();
-    }
+        return filmDAO.getAllFilms();}
 
     public void modifierFilm(Film film){ filmDAO.modifierFilm(film);}
 
