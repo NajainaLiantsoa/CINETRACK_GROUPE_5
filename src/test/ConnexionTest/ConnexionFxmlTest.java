@@ -1,3 +1,5 @@
+package ConnexionTest;
+
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import org.junit.jupiter.api.BeforeAll;

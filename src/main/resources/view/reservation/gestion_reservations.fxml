@@ -35,9 +35,9 @@
                            </children>
                         </VBox>
                         <Pane HBox.hgrow="ALWAYS" />
-                        <Button fx:id="btnModifierReservation" mnemonicParsing="false" onAction="#onModifierReservation" styleClass="btn-secondary" text="Modifier la sélection" />
-                        <Button fx:id="btnSupprimerReservation" mnemonicParsing="false" onAction="#onSupprimerReservation" styleClass="btn-danger" text="Annuler / Supprimer" />
-                        <Button fx:id="btnNouvelleReservation" mnemonicParsing="false" onAction="#onNouvelleReservation" styleClass="btn-primary" text="Nouvelle réservation" />
+                        <Button fx:id="btnModifierReservation" mnemonicParsing="false" styleClass="btn-secondary" text="Modifier la sélection" />
+                        <Button fx:id="btnSupprimerReservation" mnemonicParsing="false" styleClass="btn-danger" text="Annuler / Supprimer" />
+                        <Button fx:id="btnNouvelleReservation" mnemonicParsing="false" styleClass="btn-primary" text="Nouvelle réservation" />
                      </children>
                   </HBox>
 
@@ -76,8 +76,8 @@
                                  <children>
                                     <HBox spacing="8.0">
                                        <children>
-                                          <Button fx:id="btnRechercher" mnemonicParsing="false" onAction="#onRechercher" styleClass="btn-primary" text="Filtrer" />
-                                          <Button fx:id="btnReinitialiser" mnemonicParsing="false" onAction="#onReinitialiser" styleClass="btn-secondary" text="Réinitialiser" />
+                                          <Button fx:id="btnRechercher" mnemonicParsing="false" styleClass="btn-primary" text="Filtrer" />
+                                          <Button fx:id="btnReinitialiser" mnemonicParsing="false" styleClass="btn-secondary" text="Réinitialiser" />
                                        </children>
                                     </HBox>
                                  </children>

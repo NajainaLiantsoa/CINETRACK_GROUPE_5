@@ -40,6 +40,8 @@ public class SalleService {
         return salleDAO.getAllSalles();
     }
 
+    public Salle RecupererSallebyId(int idSalle){return salleDAO.getSalleById(idSalle); }
+
     public SalleResultat UpdateSalle(Salle salle_update) {
 
         SalleResultat Resultat_action = SalleResultat.INSERTION_REUSSIE;

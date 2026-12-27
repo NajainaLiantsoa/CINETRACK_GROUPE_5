@@ -12,7 +12,7 @@ import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class tarifTest {
+public class ListTarifTest {
     @Test
     public void testAfficherTarif() throws Exception{
         CountDownLatch latch = new CountDownLatch(1);
@@ -21,7 +21,7 @@ public class tarifTest {
             try {
 
                 FXMLLoader loader = new FXMLLoader(
-                        getClass().getResource("/view/tarif/Ajout_tarif.fxml")
+                        getClass().getResource("/view/tarif/List.fxml")
                 );
 
                 Parent root = loader.load();

@@ -1,4 +1,4 @@
-package TarifTest;
+package PlaceTest;
 
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -7,38 +7,37 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class listtarifTest {
+public class ListerPlaceTest {
+
     @Test
-    public void testAfficherTarif() throws Exception{
+    public void Lister_place() throws Exception{
         CountDownLatch latch = new CountDownLatch(1);
 
+
         Platform.startup(() -> {
+
             try {
+                FXMLLoader Loader = new FXMLLoader(getClass().getResource("/view/place/gestion_places.fxml"));
 
-                FXMLLoader loader = new FXMLLoader(
-                        getClass().getResource("/view/tarif/List.fxml")
-                );
-
-                Parent root = loader.load();
-
+                Parent root = Loader.load();
                 Stage stage = new Stage();
                 stage.setScene(new Scene(root));
-                stage.setTitle("CINETRACK - Gestion des salles");
+                stage.setTitle("CINETRACK - Gestion des reservations");
 
                 stage.show();
 
-            } catch (Exception e) {
-                e.printStackTrace();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
             } finally {
                 latch.countDown();
             }
         });
-
         assertTrue(
                 latch.await(10, TimeUnit.SECONDS),
                 "Le démarrage de JavaFX a échoué"

@@ -57,5 +57,8 @@ public class Seance {
 
     public void setDateSeance(LocalDateTime dateSeance) { this.datTimeSeance = dateSeance;}
 
-
+    @Override
+    public String toString(){
+        return (this.titreFilm+" "+this.datTimeSeance);
+    }
 }

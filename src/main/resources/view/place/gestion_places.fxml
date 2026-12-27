@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Text?>
 
-<BorderPane prefHeight="720.0" prefWidth="1100.0" styleClass="root-layout" stylesheets="@../../assets/gestion_places.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.PlaceController">
+<BorderPane prefHeight="720.0" prefWidth="1100.0" styleClass="root-layout" stylesheets="@../../assets/gestion_places.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.Place.PlaceController">
   <left>
     <fx:include fx:id="sidebar" source="../layout/sidebar.fxml"/>
   </left>
@@ -23,6 +23,8 @@
       <content>
         <VBox spacing="16.0" styleClass="main-content">
           <children>
+
+
             <!-- En-tête de page -->
             <HBox alignment="CENTER_LEFT" spacing="12.0">
               <children>
@@ -33,34 +35,32 @@
                   </children>
                 </VBox>
                 <Pane HBox.hgrow="ALWAYS"/>
-                <Label fx:id="lblCapacite" styleClass="stat-pill" text="Capacité : 60 places"/>
+                <Label fx:id="lblCapacite" styleClass="stat-pill"/>
                 <Label fx:id="lblDisponibles" styleClass="stat-pill" text="Disponibles : -"/>
                 <Label fx:id="lblOccupees" styleClass="stat-pill" text="Occupées : -"/>
               </children>
             </HBox>
+
+
             <!-- Sélection de la salle et de la séance -->
             <VBox spacing="10.0" styleClass="content-box">
               <children>
                 <Label styleClass="box-title" text="Sélection de la salle et de la séance"/>
                 <HBox alignment="BOTTOM_LEFT" spacing="14.0">
                   <children>
-                    <VBox prefWidth="240.0" spacing="4.0">
-                      <children>
-                        <Label styleClass="field-label" text="Salle"/>
-                        <ComboBox fx:id="cbSalle" maxWidth="1.7976931348623157E308" promptText="Sélectionnez une salle" styleClass="form-input"/>
-                      </children>
-                    </VBox>
                     <VBox prefWidth="280.0" spacing="4.0">
                       <children>
                         <Label styleClass="field-label" text="Séance"/>
-                        <ComboBox fx:id="cbSeance" maxWidth="1.7976931348623157E308" promptText="Sélectionnez une séance" styleClass="form-input"/>
+                        <ComboBox fx:id="ComboxSeance" maxWidth="1.7976931348623157E308" promptText="Sélectionnez une séance" styleClass="form-input"/>
                       </children>
                     </VBox>
-                    <Button fx:id="btnActualiser" mnemonicParsing="false" onAction="#onActualiser" styleClass="btn-primary" text="Afficher le plan"/>
+                    <Button fx:id="btnActualiser" mnemonicParsing="false" onAction="#afficherPlace" styleClass="btn-primary" text="Afficher le plan"/>
                   </children>
                 </HBox>
               </children>
             </VBox>
+
+
             <!-- Plan des places -->
             <VBox alignment="TOP_CENTER" spacing="18.0" styleClass="content-box" VBox.vgrow="ALWAYS">
               <children>
@@ -100,6 +100,7 @@
                 </GridPane>
               </children>
             </VBox>
+
           </children>
         </VBox>
       </content>
