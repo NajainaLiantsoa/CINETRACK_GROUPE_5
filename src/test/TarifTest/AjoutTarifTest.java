@@ -21,7 +21,7 @@ public class AjoutTarifTest {
             try {
 
                 FXMLLoader loader = new FXMLLoader(
-                        getClass().getResource("/view/tarif/Ajout_tarif.fxml")
+                        getClass().getResource("/view/tarif/Ajout_Tarif.fxml")
                 );
 
                 Parent root = loader.load();

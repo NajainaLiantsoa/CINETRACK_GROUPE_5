@@ -56,4 +56,9 @@ public class Tarifs {
     public void setStatutTarifs(boolean statutTarifs) {
         this.statutTarifs = statutTarifs;
     }
+
+    @Override
+    public String toString(){
+        return this.nomTarif;
+    }
 }

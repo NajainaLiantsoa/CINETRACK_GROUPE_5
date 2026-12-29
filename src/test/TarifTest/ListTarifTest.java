@@ -21,7 +21,7 @@ public class ListTarifTest {
             try {
 
                 FXMLLoader loader = new FXMLLoader(
-                        getClass().getResource("/view/tarif/List.fxml")
+                        getClass().getResource("/view/tarif/Lister_Tarif.fxml")
                 );
 
                 Parent root = loader.load();

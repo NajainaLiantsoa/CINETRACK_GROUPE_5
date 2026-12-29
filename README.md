@@ -15,3 +15,7 @@
 - 30/11/2026 Il fonctionne, mais il y a encore les gestion d'exception à améliorer.
 - Ce qui est nouveau : ModificationSalle.fxml et ModificationSalleControlleur.java
 - A revoir et ameliorer ModificationSalle.fxml, ModificationSalleControlleur.java, SalleService,SalleController
+
+### Pour l'Ajout reservation
+- Date : 29/12/2026 
+- Fonctionnement envisagé : On choisi le client puis les place à réserver et les tarifs approprié, Et il aura une interface de validation des réservations

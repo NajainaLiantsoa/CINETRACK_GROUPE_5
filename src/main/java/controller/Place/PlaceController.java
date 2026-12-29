@@ -4,7 +4,10 @@ import java.util.List;
 import java.util.ResourceBundle;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -12,6 +15,7 @@ import javafx.scene.layout.GridPane;
 import java.net.URL;
 
 
+import javafx.stage.Stage;
 import model.Seance;
 import service.SalleService;
 import service.SeanceService;
@@ -29,11 +33,13 @@ public class PlaceController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-
         afficherPlace();
         RemplirComboBoxSeance();
     }
 
+    /* =======================
+    Pour afficher les Seance existant dans la table
+    ========================   */
     public void RemplirComboBoxSeance(){
         List<Seance> Liste_Seance = serviceSeance.Recuperer_all_seance();
         if(Liste_Seance.isEmpty()){
@@ -46,8 +52,30 @@ public class PlaceController implements Initializable {
         }
     }
 
+    /* =======================
+    Pour presenter l'affichage pour le choix de tarif
+    ========================   */
+
+    public void AfficheSelectionTarif(){
+        try {
+            FXMLLoader loading = new FXMLLoader(
+                    getClass().getResource("/view/tarif/Select_Tarif.fxml")
+            );
+            Parent root = loading.load();
+
+            Stage stage = new Stage();
+            stage.setTitle("Choisir Tarif de la place");
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (Exception e)
+        {
+
+        }
+    }
+
     // A ameliorer structure de code est l'affichage
     public void afficherPlace(){
+
         int id_salle = ComboxSeance.getValue() != null
                 ? ComboxSeance.getValue().getIdSalle()
                 : 0;
@@ -60,6 +88,7 @@ public class PlaceController implements Initializable {
             capacite = serviceSalle.RecupererSallebyId(id_salle).getCapaciteSalle();
         }
         int colonnes = 10;
+
         lblCapacite.setText(String.valueOf(capacite));
 
         for (int i = 0; i < capacite; i++) {
@@ -74,6 +103,13 @@ public class PlaceController implements Initializable {
 
             if (disponible) {
                 place.setStyle("-fx-background-color: blue; -fx-text-fill: white;");
+
+                place.setOnAction(event -> {
+                    place.setStyle("-fx-background-color: red; -fx-text-fill: white;");
+                    place.setDisable(true);
+                    AfficheSelectionTarif();
+                });
+
             } else {
                 place.setStyle("-fx-background-color: red; -fx-text-fill: white;");
                 place.setDisable(true);
