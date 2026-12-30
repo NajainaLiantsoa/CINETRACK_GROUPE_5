@@ -3,6 +3,7 @@ package controller.Place;
 import java.util.List;
 import java.util.ResourceBundle;
 
+import controller.Tarifs.SelectionTarifControleur;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -21,6 +22,10 @@ import service.SalleService;
 import service.SeanceService;
 
 public class PlaceController implements Initializable {
+
+    private int Id_Client;
+    private int Id_Seance;
+
     @FXML
     Label lblCapacite;
     @FXML
@@ -33,8 +38,16 @@ public class PlaceController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        afficherPlace();
         RemplirComboBoxSeance();
+    }
+
+    /* ===========================
+        Recevoir l'ID du client
+     ============================*/
+    public void getIdClient(int idClient) {
+
+        this.Id_Client = idClient;
+        afficherPlace();
     }
 
     /* =======================
@@ -56,12 +69,16 @@ public class PlaceController implements Initializable {
     Pour presenter l'affichage pour le choix de tarif
     ========================   */
 
-    public void AfficheSelectionTarif(){
+    public void AfficheSelectionTarif(String NomDuPlace){
         try {
             FXMLLoader loading = new FXMLLoader(
                     getClass().getResource("/view/tarif/Select_Tarif.fxml")
             );
             Parent root = loading.load();
+
+            SelectionTarifControleur ControllerSelection = loading.getController();
+
+            ControllerSelection.getIdClient_IdSeance_NomPlace(this.Id_Client,this.Id_Seance,NomDuPlace);
 
             Stage stage = new Stage();
             stage.setTitle("Choisir Tarif de la place");
@@ -69,12 +86,14 @@ public class PlaceController implements Initializable {
             stage.show();
         } catch (Exception e)
         {
-
+            e.printStackTrace();
         }
     }
 
     // A ameliorer structure de code est l'affichage
     public void afficherPlace(){
+        this.Id_Seance = ComboxSeance.getValue() != null
+                ? ComboxSeance.getValue().getIdSeance() : 0;
 
         int id_salle = ComboxSeance.getValue() != null
                 ? ComboxSeance.getValue().getIdSalle()
@@ -107,7 +126,8 @@ public class PlaceController implements Initializable {
                 place.setOnAction(event -> {
                     place.setStyle("-fx-background-color: red; -fx-text-fill: white;");
                     place.setDisable(true);
-                    AfficheSelectionTarif();
+                    String placeChoisi = place.getText();
+                    AfficheSelectionTarif(placeChoisi);
                 });
 
             } else {

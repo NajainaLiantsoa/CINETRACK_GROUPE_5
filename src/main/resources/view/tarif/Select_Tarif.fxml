@@ -28,7 +28,8 @@
         <ComboBox fx:id="cbTarif" maxWidth="1.7976931348623157E308" promptText="Sélectionnez le tarif" styleClass="form-input" ></ComboBox>
     </VBox>
     <VBox>
-        <Button fx:id="btnActualiser" text="Valider" />
+        <Button fx:id="btnActualiser" text="Valider" onAction="#Choisirtarif"/>
+        <Button fx:id="btntermine" text="Terminer" onAction="#terminerChoix"/>
     </VBox>
 
 </VBox>
